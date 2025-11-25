@@ -1,0 +1,9 @@
+import type { Access } from 'payload'
+import type { User } from '../payload-types'
+
+export const isSuperAdminAccess: Access = ({ req }): boolean => {
+  return isSuperAdmin(req.user as User | null)
+}
+
+export const isSuperAdmin = (user: User | null): boolean =>
+  user?.roles.includes('super-admin') || false
